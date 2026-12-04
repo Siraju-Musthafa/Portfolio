@@ -1,0 +1,337 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+/* =====================================
+   EDUCATION SECTION
+===================================== */
+
+.education-section {
+  --edu-black: #080808;
+  --edu-white: #f5f3f3;
+  --edu-muted: #999595;
+  --edu-lime: #caff00;
+  --edu-line: rgba(255, 255, 255, 0.14);
+
+  position: relative;
+  width: 100%;
+  padding: 125px 7% 100px;
+  overflow: hidden;
+  background: var(--edu-black);
+  color: var(--edu-white);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.edu-container {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.edu-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 75px;
+}
+
+.edu-label {
+  display: block;
+  margin-bottom: 25px;
+  color: var(--edu-lime);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.edu-heading h2 {
+  margin: 0;
+  color: var(--edu-white);
+  font-size: clamp(65px, 9vw, 125px);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.085em;
+}
+
+.edu-heading h2 span {
+  color: var(--edu-lime);
+}
+
+/* Right side heading */
+
+.edu-university {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  padding-bottom: 8px;
+  color: var(--edu-white);
+  font-size: clamp(16px, 2vw, 25px);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  text-align: right;
+}
+
+.edu-university-mark {
+  margin-top: 15px;
+  color: var(--edu-lime);
+  font-size: 25px;
+}
+
+/* =====================================
+   EDUCATION ROWS
+===================================== */
+
+.edu-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.edu-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 90px 1fr 55px;
+  align-items: center;
+  gap: 25px;
+  min-height: 175px;
+  padding: 30px 10px;
+  border-top: 1px solid var(--edu-line);
+  transition:
+    padding 0.4s ease,
+    background 0.4s ease;
+}
+
+.edu-item:last-child {
+  border-bottom: 1px solid var(--edu-line);
+}
+
+.edu-item:hover {
+  padding-left: 22px;
+  padding-right: 22px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* Number */
+
+.edu-number {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--edu-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.edu-number i {
+  width: 18px;
+  height: 1px;
+  background: var(--edu-lime);
+  transition: width 0.3s ease;
+}
+
+.edu-item:hover .edu-number i {
+  width: 30px;
+}
+
+/* Content */
+
+.edu-content {
+  min-width: 0;
+}
+
+.edu-level {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--edu-lime);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.edu-content h3 {
+  margin: 0 0 10px;
+  color: var(--edu-white);
+  font-size: clamp(22px, 3vw, 35px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+  transition: color 0.3s ease;
+}
+
+.edu-item:hover .edu-content h3 {
+  color: var(--edu-lime);
+}
+
+.edu-institution {
+  margin: 0 0 6px;
+  color: #c4c0c0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.edu-location {
+  margin: 0;
+  color: var(--edu-muted);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+/* Arrow */
+
+.edu-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  color: var(--edu-lime);
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.edu-item:hover .edu-action {
+  background: var(--edu-lime);
+  border-color: var(--edu-lime);
+  color: var(--edu-black);
+  transform: rotate(45deg);
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.edu-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 25px;
+  color: #777;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .education-section {
+    padding: 100px 5% 80px;
+  }
+
+  .edu-header {
+    margin-bottom: 55px;
+  }
+
+  .edu-item {
+    grid-template-columns: 65px 1fr 45px;
+    gap: 18px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+  .education-section {
+    padding: 85px 6% 65px;
+  }
+
+  .edu-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 45px;
+  }
+
+  .edu-heading h2 {
+    font-size: clamp(65px, 17vw, 90px);
+  }
+
+  .edu-university {
+    align-items: flex-start;
+    font-size: 17px;
+    text-align: left;
+  }
+
+  .edu-university-mark {
+    margin-top: 5px;
+  }
+
+  .edu-item {
+    grid-template-columns: 38px 1fr 35px;
+    gap: 10px;
+    min-height: 160px;
+    padding: 25px 0;
+  }
+
+  .edu-item:hover {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .edu-number {
+    align-items: flex-start;
+    gap: 5px;
+    font-size: 10px;
+  }
+
+  .edu-number i {
+    display: none;
+  }
+
+  .edu-content h3 {
+    font-size: clamp(20px, 6vw, 27px);
+    letter-spacing: -0.7px;
+  }
+
+  .edu-institution {
+    font-size: 11px;
+  }
+
+  .edu-location {
+    font-size: 10px;
+  }
+
+  .edu-action {
+    width: 32px;
+    height: 32px;
+  }
+
+  .edu-action svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .edu-footer {
+    flex-direction: column;
+    font-size: 8px;
+    line-height: 1.6;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-item,
+  .edu-action,
+  .edu-number i,
+  .edu-content h3 {
+    transition: none;
+  }
+}

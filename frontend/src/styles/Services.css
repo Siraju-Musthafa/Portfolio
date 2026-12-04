@@ -1,0 +1,378 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&display=swap");
+
+/* =========================================
+   SERVICES: hover list with marquees
+========================================= */
+
+.services-section {
+  --sv-pad: 5vw;
+  --sv-num-w: clamp(44px, 7vw, 130px);
+  --sv-fs: clamp(46px, 7.2vw, 128px);
+  --sv-display: "Anton", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --sv-serif: "Instrument Serif", "Playfair Display", Georgia, serif;
+  --sv-sans: "Space Grotesk", Arial, sans-serif;
+
+  position: relative;
+  width: 100%;
+  padding: 120px var(--sv-pad) 110px;
+  background: #090909;
+  color: #fff;
+  overflow: hidden; /* the full-width marquees must not cause sideways scroll */
+}
+
+/* ---------- Header ---------- */
+
+.sv-head {
+  max-width: 1200px;
+}
+
+.sv-eyebrow {
+  margin: 0 0 26px;
+  color: #8a8a8a;
+  font-family: var(--sv-sans);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.sv-heading {
+  margin: 0;
+  font-family: var(--sv-serif);
+  font-size: clamp(36px, 5.2vw, 84px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.sv-heading em {
+  color: #8a8a8a;
+  font-style: italic;
+}
+
+.sv-hint {
+  max-width: 380px;
+  margin: 22px 0 0;
+  color: #8a8a8a;
+  font-family: var(--sv-serif);
+  font-size: clamp(16px, 1.3vw, 20px);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.sv-hint-tap {
+  display: none;
+}
+
+/* ---------- List ---------- */
+
+.sv-list {
+  margin: 70px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sv-row {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.4s ease;
+}
+
+/* When one row is open, dim the others */
+.sv-list.has-active .sv-row:not(.is-active) {
+  opacity: 0.28;
+}
+
+.sv-row:focus-visible {
+  outline: 1px dashed rgba(255, 255, 255, 0.5);
+  outline-offset: -4px;
+}
+
+.sv-row-inner {
+  display: grid;
+  grid-template-columns: var(--sv-num-w) 1fr;
+  align-items: start;
+  padding: clamp(14px, 2vw, 30px) 0;
+}
+
+/* Number + dot */
+
+.sv-num {
+  position: relative;
+  z-index: 3; /* stays above the marquee */
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 0.4em;
+  color: #777;
+  font-family: var(--sv-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: color 0.3s ease;
+}
+
+.sv-num i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+
+.sv-row.is-active .sv-num {
+  color: #fff;
+}
+
+.sv-row.is-active .sv-num i {
+  opacity: 1;
+}
+
+/* ---------- Title ---------- */
+
+.sv-titlezone {
+  position: relative;
+  min-width: 0;
+}
+
+.sv-title {
+  position: relative;
+  margin: 0;
+  font-family: var(--sv-display);
+  font-size: var(--sv-fs);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease;
+}
+
+.sv-title-solid {
+  position: relative;
+  z-index: 1;
+  display: block;
+  color: #f2f2f0;
+}
+
+/* Outline copy, offset behind the solid title */
+.sv-title-ghost {
+  position: absolute;
+  z-index: 0;
+  top: 0.05em;
+  left: 0.05em;
+  width: 100%;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.38);
+  pointer-events: none;
+}
+
+.sv-row.is-active .sv-title {
+  opacity: 0;
+}
+
+/* ---------- Title marquee (full width) ---------- */
+
+.sv-marquee {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: calc((var(--sv-pad) + var(--sv-num-w)) * -1);
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.sv-row.is-active .sv-marquee {
+  opacity: 1;
+}
+
+/* Shared marquee track (titles and tags) */
+
+.sv-track {
+  display: flex;
+  flex-shrink: 0;
+  width: max-content;
+  animation: sv-marquee var(--sv-speed, 30s) linear infinite;
+  animation-play-state: paused;
+}
+
+.sv-row.is-active .sv-track {
+  animation-play-state: running;
+}
+
+.sv-half {
+  display: flex;
+  flex: none;
+}
+
+@keyframes sv-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.sv-mq-item {
+  flex: none;
+  margin-right: 0.3em;
+  font-family: var(--sv-display);
+  font-size: var(--sv-fs);
+  line-height: 0.98;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sv-mq-item.is-solid {
+  color: #f2f2f0;
+}
+
+.sv-mq-item.is-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Tags (opens under the title) ---------- */
+
+.sv-tagswrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin: 0 calc(var(--sv-pad) * -1); /* full width */
+  transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.sv-row.is-active .sv-tagswrap {
+  grid-template-rows: 1fr;
+}
+
+.sv-tagbar {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sv-tagbar-in {
+  position: relative;
+  padding: 2px 0 22px;
+}
+
+/* Short line at the start of the tag row */
+.sv-line {
+  position: absolute;
+  top: 8px;
+  left: calc(var(--sv-pad) + var(--sv-num-w));
+  z-index: 2;
+  width: 0;
+  height: 1px;
+  background: #fff;
+  transition: width 0.5s ease 0.1s;
+}
+
+.sv-row.is-active .sv-line {
+  width: 34px;
+}
+
+.sv-tag {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 14px 0 0;
+  color: #a5a5a5;
+  font-family: var(--sv-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sv-tag::after {
+  content: "·";
+  margin: 0 22px;
+  color: #666;
+}
+
+/* ---------- Empty ---------- */
+
+.sv-empty {
+  padding: 80px 0;
+  color: #999;
+  text-align: center;
+}
+
+/* ---------- Touch devices: tap instead of hover ---------- */
+
+@media (hover: none) {
+  .sv-hint-hover {
+    display: none;
+  }
+  .sv-hint-tap {
+    display: inline;
+  }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1000px) {
+  .services-section {
+    padding-top: 100px;
+    padding-bottom: 90px;
+  }
+  .sv-list {
+    margin-top: 55px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+  .services-section {
+    --sv-pad: 6vw;
+    --sv-num-w: 46px;
+    --sv-fs: clamp(30px, 8.4vw, 56px);
+    padding-top: 90px;
+    padding-bottom: 80px;
+  }
+
+  .sv-eyebrow {
+    margin-bottom: 18px;
+  }
+
+  .sv-list {
+    margin-top: 40px;
+  }
+
+  .sv-row-inner {
+    padding: 18px 0;
+  }
+
+  .sv-num {
+    margin-top: 0.3em;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-track {
+    animation: none;
+  }
+  .sv-tagswrap,
+  .sv-line,
+  .sv-row,
+  .sv-marquee,
+  .sv-title {
+    transition: none;
+  }
+}

@@ -1,0 +1,91 @@
+
+/* =====================================
+   CUSTOM MOUSE CURSOR
+===================================== */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+  /* Hide normal cursor only when custom cursor is available */
+  body,
+  body *,
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    cursor: none !important;
+  }
+
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 42px;
+    height: 42px;
+
+    z-index: 999999;
+    border: 1px solid rgba(217, 255, 101, 0.8);
+    border-radius: 50%;
+
+    pointer-events: none;
+    opacity: 0;
+
+    transition:
+      width 0.3s ease,
+      height 0.3s ease,
+      border-color 0.3s ease,
+      background 0.3s ease,
+      opacity 0.2s ease;
+
+    will-change: transform;
+  }
+
+  .custom-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 6px;
+    height: 6px;
+
+    z-index: 1000000;
+    border-radius: 50%;
+    background: #d9ff65;
+
+    pointer-events: none;
+    opacity: 0;
+
+    will-change: transform;
+  }
+
+  .custom-cursor.cursor-visible,
+  .custom-cursor-dot.cursor-visible {
+    opacity: 1;
+  }
+
+  /* Hover effect */
+  .custom-cursor.cursor-hover {
+    width: 68px;
+    height: 68px;
+
+    border-color: #d9ff65;
+    background: rgba(217, 255, 101, 0.09);
+  }
+
+  /* Click effect */
+  .custom-cursor.cursor-click {
+    width: 30px;
+    height: 30px;
+
+    background: rgba(217, 255, 101, 0.2);
+  }
+}
+
+/* Touch devices: use normal cursor behavior */
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor,
+  .custom-cursor-dot {
+    display: none !important;
+  }
+}

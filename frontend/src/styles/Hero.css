@@ -1,0 +1,548 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* =========================================
+   HERO MAIN
+========================================= */
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 700px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #050505;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+}
+
+/* Background glow */
+
+.hero-bg-glow {
+  position: absolute;
+  z-index: -2;
+  width: 750px;
+  height: 500px;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(183, 218, 90, 0.13) 0%,
+    rgba(116, 150, 55, 0.06) 35%,
+    transparent 72%
+  );
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+/* Subtle texture */
+
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.08;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+.hero-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+}
+
+/* =========================================
+   PORTFOLIO TITLE
+========================================= */
+
+.hero-title-wrapper {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  z-index: 1;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero-portfolio-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  white-space: nowrap;
+
+  font-size: clamp(90px, 15vw, 210px);
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: -0.095em;
+
+  color: #484b42;
+  isolation: isolate;
+}
+
+/* Individual letters */
+
+.hero-title-letter {
+  position: relative;
+  display: inline-block;
+  color: #484b42;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: 0 0 0 transparent;
+  will-change: color, text-shadow;
+}
+
+/* Final dot */
+
+.hero-title-dot {
+  display: inline-block;
+  margin-left: 0.04em;
+  color: #d9ff65;
+  -webkit-text-fill-color: #d9ff65;
+  filter: drop-shadow(0 0 12px rgba(217, 255, 101, 0.5));
+}
+
+/* =========================================
+   PORTRAIT
+========================================= */
+
+.hero-person {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 0;
+  width: min(49vw, 610px);
+  height: 75%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.hero-person-glow {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  width: 65%;
+  height: 60%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(200, 255, 100, 0.13),
+    transparent 70%
+  );
+  filter: blur(45px);
+}
+
+.hero-person-image {
+  position: relative;
+  z-index: 2;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.65));
+  will-change: transform;
+}
+
+/* =========================================
+   SIDE CONTENT
+========================================= */
+
+.hero-side-content {
+  position: absolute;
+  z-index: 5;
+  width: 230px;
+  bottom: 18%;
+}
+
+.hero-left-content {
+  left: 7%;
+}
+
+.hero-right-content {
+  right: 7%;
+  text-align: right;
+}
+
+.hero-small-label {
+  color: #d9ff65;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.hero-left-content h2 {
+  margin: 13px 0;
+  font-size: 30px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.hero-role {
+  margin: 0 0 12px;
+  color: #e2e2e2;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hero-description {
+  max-width: 220px;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.hero-discover {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.hero-discover:hover {
+  color: #d9ff65;
+}
+
+/* Availability */
+
+.hero-available {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #aaa;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hero-available span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d9ff65;
+  box-shadow: 0 0 12px #d9ff65;
+}
+
+/* Right heading */
+
+.hero-right-content h3 {
+  margin: 25px 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+/* Contact button */
+
+.hero-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 13px 19px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 30px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.hero-contact:hover {
+  background: #d9ff65;
+  border-color: #d9ff65;
+  color: #050505;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .hero-person {
+    width: 52vw;
+  }
+
+  .hero-side-content {
+    width: 190px;
+  }
+
+  .hero-left-content {
+    left: 4%;
+  }
+
+  .hero-right-content {
+    right: 4%;
+  }
+
+  .hero-left-content h2 {
+    font-size: 25px;
+  }
+
+  .hero-right-content h3 {
+    font-size: 22px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+/* =========================================
+   MOBILE HERO
+   Title in the centre, big portrait,
+   text blocks at the bottom
+========================================= */
+
+@media (max-width: 650px) {
+  .hero-section {
+    /* the three numbers to tweak */
+    --m-title-top: 35%;  /* where PORTFOLIO sits (50% = exact middle) */
+    --m-person-h: 68%;   /* portrait size */
+    --m-bottom: 6%;      /* gap under the bottom texts */
+
+    height: 100svh;
+    min-height: 700px;
+  }
+
+  /* Background glow */
+  .hero-bg-glow {
+    top: 46%;
+    left: 50%;
+    width: 120%;
+    height: 460px;
+    filter: blur(45px);
+  }
+
+  .hero-noise {
+    opacity: 0.045;
+  }
+
+  .hero-topbar {
+    height: 65px;
+    padding: 0 6%;
+  }
+
+  /* ---------- PORTFOLIO title, centred ---------- */
+
+  .hero-title-wrapper {
+    top: var(--m-title-top);
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 0 3%;
+    transform: none;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .hero-portfolio-title {
+    font-size: clamp(54px, 18.5vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.09em;
+  }
+
+  .hero-title-letter {
+    font-size: inherit;
+  }
+
+  .hero-title-dot {
+    margin-left: 2px;
+  }
+
+  /* ---------- Portrait: bigger ---------- */
+
+  .hero-person {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: var(--m-person-h);
+    transform: none;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .hero-person-glow {
+    bottom: 12%;
+    width: 90%;
+    height: 60%;
+    filter: blur(38px);
+  }
+
+  .hero-person-image {
+    flex: none;
+    width: auto;
+    height: 100%;
+    max-width: none;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 0 22px rgba(0, 0, 0, 0.7));
+  }
+
+  /* soft dark fade at the bottom, so the texts are easy to read */
+  .hero-section::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    height: 46%;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      #050505 0%,
+      rgba(5, 5, 5, 0.88) 24%,
+      rgba(5, 5, 5, 0.45) 46%,
+      rgba(5, 5, 5, 0) 100%
+    );
+  }
+
+  /* ---------- Text blocks at the bottom, left and right ---------- */
+
+  .hero-side-content {
+    top: auto;
+    bottom: var(--m-bottom);
+    width: 46%;
+    z-index: 5;
+    pointer-events: auto;
+  }
+
+  .hero-left-content {
+    left: 6%;
+    text-align: left;
+  }
+
+  .hero-right-content {
+    right: 6%;
+    text-align: right;
+  }
+
+  /* Left block */
+  .hero-small-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hero-left-content h2 {
+    margin: 0 0 8px;
+    font-size: clamp(21px, 6.4vw, 28px);
+    line-height: 1.02;
+    letter-spacing: -1px;
+  }
+
+  .hero-role {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .hero-discover {
+    margin-top: 14px;
+    gap: 8px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  /* Right block */
+  .hero-available {
+    display: inline-flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 7px;
+    font-size: 7px;
+    line-height: 1.5;
+    letter-spacing: 0.6px;
+    text-align: right;
+    white-space: normal;
+  }
+
+  .hero-available span {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 2px;
+  }
+
+  .hero-right-content h3 {
+    margin: 14px 0;
+    font-size: clamp(17px, 5.2vw, 23px);
+    line-height: 1.12;
+    letter-spacing: -0.7px;
+  }
+
+  .hero-contact {
+    gap: 10px;
+    padding: 11px 15px;
+    font-size: 8.5px;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+  }
+
+  .hero-contact svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* ---------- Very small phones ---------- */
+
+@media (max-width: 380px) {
+  .hero-section {
+    --m-title-top: 33%;
+    --m-person-h: 64%;
+  }
+
+  .hero-left-content h2 {
+    font-size: 20px;
+  }
+
+  .hero-right-content h3 {
+    font-size: 16px;
+  }
+
+  .hero-available {
+    font-size: 6.5px;
+  }
+
+  .hero-contact {
+    padding: 10px 12px;
+    font-size: 8px;
+  }
+}

@@ -1,0 +1,120 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@1,700&display=swap");
+
+/* Lock scrolling while the loader is visible */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden !important;
+}
+
+.preloader {
+  --pl-fs: clamp(90px, min(38vh, 30vw), 440px);
+
+  position: fixed;
+  inset: 0;
+  z-index: 99999; /* above your navbar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #090909;
+  color: #fff;
+  will-change: transform;
+}
+
+.pl-center {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.02em;
+  clip-path: inset(-30% -3% -60% -3%);
+}
+
+/* ---------- Big word: outline layer + solid layer ---------- */
+
+.pl-word {
+  position: relative;
+  font-family: "Anton", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: var(--pl-fs);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.pl-outline {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: clamp(1px, 0.12vw, 2px) rgba(255, 255, 255, 0.9);
+  clip-path: inset(-6% 100% -6% 0%); /* hidden until the animation starts */
+}
+
+.pl-solid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: #f4f4f2;
+  opacity: 0;
+}
+
+/* ---------- Subtitle (under the right edge of the word) ---------- */
+
+.pl-sub {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--pl-fs) * -0.04); /* raise or lower the subtitle here */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(11px, 1.25vw, 22px);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  clip-path: inset(-30% 100% -60% 0%); /* hidden until the animation starts */
+}
+
+.pl-line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.8);
+  transform-origin: left center;
+}
+
+/* ---------- Skip ---------- */
+
+.pl-skip {
+  position: absolute;
+  right: 3vw;
+  bottom: 4vh;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.pl-skip:hover,
+.pl-skip:focus-visible {
+  color: #fff;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+  .preloader {
+    --pl-fs: clamp(90px, 31vw, 200px);
+  }
+
+  .pl-sub {
+    letter-spacing: 0.16em;
+    font-size: clamp(10px, 3vw, 14px);
+  }
+}
