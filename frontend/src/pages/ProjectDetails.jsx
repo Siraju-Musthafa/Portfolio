@@ -45,15 +45,17 @@ export default function ProjectDetails() {
       )}
 
       <div className="tag-grid">
-        {project.technologies.map((tech) => (
-          <span className="skill-tag" key={tech.id}>
-            {tech.name}
-          </span>
-        ))}
+        {(Array.isArray(project.technologies) ? project.technologies : []).map(
+          (tech) => (
+            <span className="skill-tag" key={tech.id}>
+              {tech.name}
+            </span>
+          ),
+        )}
       </div>
 
       <div className="project-gallery">
-        {project.images.map((image) => (
+        {(Array.isArray(project.images) ? project.images : []).map((image) => (
           <figure key={image.id}>
             <img src={image.image} alt={image.caption || project.title} />
             {image.caption && <figcaption>{image.caption}</figcaption>}

@@ -8,11 +8,28 @@ import Services from "../components/Services";
 import Experience from "../components/Experience";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import EducationSection from "../components/EducationSection";
+
 const initialData = {
   projects: [],
   skills: [],
   experience: [],
   services: [],
+};
+
+// Supports both normal arrays and Django REST Framework pagination.
+const getArray = (response) => {
+  const data = response?.data;
+
+  if (Array.isArray(data)) {
+    return data;
+  }
+
+  if (Array.isArray(data?.results)) {
+    return data.results;
+  }
+
+  console.warn("Unexpected API response:", data);
+  return [];
 };
 
 export default function Home() {
@@ -34,15 +51,18 @@ export default function Home() {
 
         if (active) {
           setData({
-            projects: responses[0].data,
-            skills: responses[1].data,
-            experience: responses[2].data,
-            services: responses[3].data,
+            projects: getArray(responses[0]),
+            skills: getArray(responses[1]),
+            experience: getArray(responses[2]),
+            services: getArray(responses[3]),
           });
         }
       } catch (err) {
-        console.error(err);
-        if (active) setError("Unable to load portfolio content.");
+        console.error("Portfolio API error:", err.response?.data || err);
+
+        if (active) {
+          setError("Unable to load portfolio content. Please try again later.");
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -57,14 +77,17 @@ export default function Home() {
 
   useEffect(() => {
     if (loading) return;
-    const timer = setTimeout(() => ScrollTrigger.refresh(), 300);
+
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 300);
+
     return () => clearTimeout(timer);
-  }, [loading]);
+  }, [loading, data]);
 
   return (
     <>
       <Hero />
-
       <About />
 
       {loading && <p className="load-status">Loading portfolio...</p>}
@@ -76,9 +99,13 @@ export default function Home() {
       )}
 
       <Skills skills={data.skills} />
+
       <ProjectSection projects={data.projects} />
+
       <Experience experiences={data.experience} />
+
       <EducationSection />
+
       <Services services={data.services} />
     </>
   );
