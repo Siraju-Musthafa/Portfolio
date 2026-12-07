@@ -4,7 +4,7 @@ import "../styles/WhatsAppButton.css";
 export default function WhatsAppButton() {
   // Replace this with your WhatsApp number.
   // Include country code, without + or spaces.
-  const phoneNumber = "919876543210";
+  const phoneNumber = "9633390345";
 
   const message =
     "Hello! I visited your portfolio and would like to connect with you.";
