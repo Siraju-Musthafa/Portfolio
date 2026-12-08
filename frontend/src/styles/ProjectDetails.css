@@ -1,4 +1,585 @@
 
+
+
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+/* =========================================
+   SELECTED WORK SECTION
+========================================= */
+
+.projects-section {
+  --pw-black: #080808;
+  --pw-white: #f5f3f3;
+  --pw-muted: #a5a2a2;
+  --pw-lime: #caff00;
+  --pw-line: rgba(255, 255, 255, 0.13);
+
+  position: relative;
+  width: 100%;
+  padding: 130px 7% 100px;
+  overflow: hidden;
+  background: var(--pw-black);
+  color: var(--pw-white);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.pw-container {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.pw-header {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  align-items: end;
+  gap: 8%;
+  margin-bottom: 45px;
+}
+
+.pw-eyebrow {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--pw-lime);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.pw-heading h2 {
+  margin: 0;
+  color: var(--pw-white);
+  font-size: clamp(55px, 7.5vw, 105px);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.075em;
+}
+
+.pw-heading h2 span {
+  color: var(--pw-lime);
+}
+
+.pw-intro {
+  max-width: 470px;
+  margin: 0 0 8px auto;
+  color: #aaa6a6;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   FILTER BUTTONS
+========================================= */
+
+.pw-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 35px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--pw-line);
+}
+
+.pw-filter {
+  min-height: 34px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  background: transparent;
+  color: #aaa6a6;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.pw-filter:hover {
+  border-color: rgba(202, 255, 0, 0.5);
+  color: var(--pw-lime);
+}
+
+.pw-filter.is-active {
+  background: var(--pw-lime);
+  color: #080808;
+}
+
+/* =========================================
+   PROJECT LIST
+========================================= */
+
+.pw-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pw-project {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  align-items: center;
+  gap: clamp(30px, 5vw, 75px);
+  padding: 35px 0 55px;
+  border-bottom: 1px solid var(--pw-line);
+}
+
+.pw-project:first-child {
+  padding-top: 0;
+}
+
+.pw-project:last-child {
+  border-bottom: 0;
+}
+
+/* =========================================
+   PROJECT MEDIA / VIDEO
+========================================= */
+
+.pw-media {
+  position: relative;
+  min-width: 0;
+}
+
+.pw-media-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #191919;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.pw-media-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    rgba(0, 0, 0, 0.45)
+  );
+  pointer-events: none;
+}
+
+.pw-media-link img,
+.pw-media-link video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.pw-media-link:hover img,
+.pw-media-link:hover video {
+  transform: scale(1.045);
+}
+
+.pw-media-label {
+  position: absolute;
+  z-index: 2;
+  bottom: 17px;
+  left: 18px;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.pw-media-arrow {
+  position: absolute;
+  z-index: 2;
+  right: 15px;
+  bottom: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--pw-lime);
+  color: #080808;
+  transition: transform 0.3s ease;
+}
+
+.pw-media-link:hover .pw-media-arrow {
+  transform: rotate(45deg);
+}
+
+.pw-media-placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--pw-lime);
+}
+
+.pw-media-placeholder span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   PROJECT INFORMATION
+========================================= */
+
+.pw-details {
+  min-width: 0;
+  padding: 10px 0;
+}
+
+.pw-project-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: #aaa6a6;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+.pw-project-number {
+  color: var(--pw-lime);
+}
+
+.pw-status {
+  padding-left: 12px;
+  border-left: 1px solid var(--pw-line);
+  color: #858585;
+}
+
+.pw-project-title {
+  max-width: 650px;
+  margin: 0 0 16px;
+  color: var(--pw-white);
+  font-size: clamp(30px, 3.4vw, 52px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.pw-project-description {
+  max-width: 560px;
+  margin: 0 0 20px;
+  color: #aaa6a6;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   TECHNOLOGY TAGS
+========================================= */
+
+.pw-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 25px;
+}
+
+.pw-technologies span {
+  padding: 7px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  color: #c7c4c4;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   PROJECT ACTIONS
+========================================= */
+
+.pw-project-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.pw-view-button {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 19px;
+  border: 1px solid var(--pw-lime);
+  border-radius: 30px;
+  background: var(--pw-lime);
+  color: #080808;
+  text-decoration: none;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.pw-view-button:hover {
+  transform: translateY(-3px);
+  background: transparent;
+  color: var(--pw-lime);
+}
+
+.pw-live-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #aaa6a6;
+  text-decoration: none;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.pw-live-link:hover {
+  color: var(--pw-lime);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.pw-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 45px;
+}
+
+.pw-all-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 52px;
+  padding: 0 25px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 40px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+}
+
+.pw-all-button:hover {
+  border-color: var(--pw-lime);
+  background: var(--pw-lime);
+  color: #080808;
+  transform: translateY(-3px);
+}
+
+.pw-empty {
+  padding: 70px 0;
+  color: #999;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .projects-section {
+    padding: 110px 5% 80px;
+  }
+
+  .pw-header {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 5%;
+  }
+
+  .pw-project {
+    gap: 30px;
+  }
+
+  .pw-project-title {
+    font-size: clamp(27px, 4vw, 40px);
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .projects-section {
+    padding: 90px 6% 65px;
+  }
+  /* Keep the same image-first layout on mobile */
+.pw-project .pw-media,
+.pw-project .pw-details,
+.pw-project--reverse .pw-media,
+.pw-project--reverse .pw-details {
+  order: initial;
+}
+
+  .pw-header {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+  }
+
+  .pw-heading h2 {
+    font-size: clamp(58px, 15vw, 82px);
+  }
+
+  .pw-intro {
+    max-width: 100%;
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .pw-filters {
+    gap: 5px;
+    margin-bottom: 25px;
+  }
+
+  .pw-filter {
+    padding: 0 12px;
+    font-size: 8px;
+  }
+
+  .pw-project {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 25px 0 35px;
+  }
+
+  .pw-media-link {
+    aspect-ratio: 16 / 10;
+  }
+
+  .pw-details {
+    padding: 0;
+  }
+
+  .pw-project-meta {
+    margin-bottom: 15px;
+  }
+
+  .pw-project-title {
+    font-size: clamp(30px, 9vw, 43px);
+  }
+
+  .pw-project-description {
+    font-size: 12px;
+  }
+
+  .pw-project-actions {
+    gap: 17px;
+  }
+
+  .pw-footer {
+    padding-top: 30px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-media-link img,
+  .pw-media-link video,
+  .pw-media-arrow,
+  .pw-view-button,
+  .pw-all-button {
+    transition: none;
+  }
+}
+
+/* =========================================
+   ALTERNATING PROJECT IMAGE POSITIONS
+========================================= */
+
+/* Normal projects: image LEFT, details RIGHT */
+.pw-project:not(.pw-project--reverse) .pw-media {
+  order: 1;
+}
+
+.pw-project:not(.pw-project--reverse) .pw-details {
+  order: 2;
+}
+
+/* Reverse projects: details LEFT, image RIGHT */
+.pw-project--reverse .pw-media {
+  order: 2;
+}
+
+.pw-project--reverse .pw-details {
+  order: 1;
+}
+
+
+
+
+
+/* =========================================
+   MOBILE: FORCE CONSISTENT PROJECT ORDER
+   Video → Title → Description → CTA
+========================================= */
+
+@media (max-width: 650px) {
+  .pw-project {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+
+  /* Always show video/image first */
+  .pw-project .pw-media {
+    order: 1 !important;
+    width: 100%;
+  }
+
+  /* Always show project information second */
+  .pw-project .pw-details {
+    order: 2 !important;
+    width: 100%;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
 .project-detail-page {
   --project-bg: #080908;
   --project-card: #11140f;

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
+import { ExternalLink, Code2 } from "lucide-react";
 import api from "../api/client";
 import "../styles/ProjectDetails.css";
 
@@ -237,7 +237,7 @@ export default function ProjectDetails() {
                 className="project-link-secondary"
               >
                 SOURCE CODE
-                <Github size={18} />
+                <Code2 size={18} />
               </a>
             )}
           </div>
