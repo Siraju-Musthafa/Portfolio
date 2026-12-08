@@ -2,7 +2,7 @@
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.utils.text import slugify
-
+from cloudinary.models import CloudinaryField
 
 # ============================================================
 # 1. SKILLS
@@ -80,10 +80,11 @@ class Project(models.Model):
         blank=True,
         null=True,
     )
-    preview_video = models.FileField(
-        upload_to="projects/videos/",
+    preview_video = CloudinaryField(
+        resource_type="video",
+        folder="projects/videos",
         blank=True,
-        null=True
+        null=True,
     )
 
     banner_image = models.ImageField(
