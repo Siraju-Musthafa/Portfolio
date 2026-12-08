@@ -2,7 +2,8 @@
 from django.db import models
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.utils.text import slugify
-from cloudinary.models import CloudinaryField
+from cloudinary_storage.storage import VideoMediaCloudinaryStorage
+
 
 # ============================================================
 # 1. SKILLS
@@ -72,7 +73,6 @@ class Project(models.Model):
     )
 
     short_description = models.TextField()
-
     description = models.TextField()
 
     thumbnail = models.ImageField(
@@ -80,9 +80,10 @@ class Project(models.Model):
         blank=True,
         null=True,
     )
-    preview_video = CloudinaryField(
-        resource_type="video",
-        folder="projects/videos",
+
+    preview_video = models.FileField(
+        upload_to="projects/videos/",
+        storage=VideoMediaCloudinaryStorage(),
         blank=True,
         null=True,
     )
@@ -100,13 +101,10 @@ class Project(models.Model):
     )
 
     features = models.TextField(blank=True)
-
     challenges = models.TextField(blank=True)
-
     solutions = models.TextField(blank=True)
 
     github_url = models.URLField(blank=True)
-
     live_url = models.URLField(blank=True)
 
     status = models.CharField(
@@ -116,13 +114,11 @@ class Project(models.Model):
     )
 
     is_featured = models.BooleanField(default=False)
-
     is_published = models.BooleanField(default=True)
 
     order = models.PositiveIntegerField(default=0)
 
     created_at = models.DateTimeField(auto_now_add=True)
-
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -146,7 +142,6 @@ class Project(models.Model):
 
     def __str__(self):
         return self.title
-
 
 # ============================================================
 # 3. PROJECT IMAGES

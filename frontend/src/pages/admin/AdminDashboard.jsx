@@ -62,7 +62,7 @@ const formFields = {
       accept: "image/*",
     }),
     field("preview_video", "Preview video", "file", {
-      accept: "video/*",
+      accept: "video/mp4,video/webm,video/quicktime",
     }),
     field("technologies", "Technologies", "multiselect", {
       source: "skills",
@@ -608,6 +608,35 @@ export default function AdminDashboard() {
               required={item.required && editing === "new"}
               onChange={(event) => {
                 const selectedFile = event.target.files?.[0] || null;
+
+                if (!selectedFile) {
+                  updateValue(item.name, null);
+                  return;
+                }
+
+                if (item.name === "preview_video") {
+                  const allowedTypes = [
+                    "video/mp4",
+                    "video/webm",
+                    "video/quicktime",
+                  ];
+
+                  if (!allowedTypes.includes(selectedFile.type)) {
+                    setError("Please upload an MP4, WEBM, or MOV video.");
+                    event.target.value = "";
+                    return;
+                  }
+
+                  const maxSize = 50 * 1024 * 1024;
+
+                  if (selectedFile.size > maxSize) {
+                    setError("Video size must be below 50 MB.");
+                    event.target.value = "";
+                    return;
+                  }
+                }
+
+                setError("");
                 updateValue(item.name, selectedFile);
               }}
             />
